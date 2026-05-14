@@ -1,42 +1,38 @@
-# Shortify
+# Shortify &ndash; Secure URL Shortener Platform
 
-Shortify is a secure URL shortener with a Spring Boot backend and a React frontend. The backend handles authentication, URL creation, click tracking, and redirection. The frontend provides the user dashboard and admin views.
+A modern SaaS application for shortening links with deep analytics, built with Spring Boot and React.
 
-## Project Structure
+## Features
+- **Modern UI**: Blue + Green theme, responsive sidebar + navbar.
+- **Secure Auth**: JWT-based stateless authentication with password encryption.
+- **Role System**: `USER` (create/view/delete own links), `ADMIN` (manage all users and links).
+- **Core Functionality**: Generate unique 6-char short codes, click counting, and high-speed redirection.
 
-- `shortify/backend` - Spring Boot API and database layer
-- `shortify/frontend` - React app built with Vite
+## Tech Stack
+- **Frontend**: React (Vite), Axios, Lucide Icons, Vanilla CSS
+- **Backend**: Spring Boot 3.2, Spring Security, JPA/Hibernate, MySQL, JJWT (JWT)
+- **Database**: MySQL 8.0+
 
-## Requirements
+## Setup Instructions
 
-- Java 17+
-- Maven 3.9+
-- Node.js 18+
-- MySQL 8+
+### 1. Database Setup
+- Ensure MySQL is running.
+- Create a database called `shortify_db`.
+- Default credentials are: `root` / `root` (can be changed in `backend/src/main/resources/application.properties`).
 
-## Run Locally
+### 2. Backend (Spring Boot)
+1. Open a terminal in `backend/`
+2. Run `mvn spring-boot:run`
+3. Default admin credentials on first start:
+   - Email: `admin@shortify.com`
+   - Password: `admin123`
 
-### Backend
+### 3. Frontend (React)
+1. Open a terminal in `frontend/`
+2. Run `npm install`
+3. Run `npm run dev`
+4. Access the app at `http://localhost:5173`
 
-```powershell
-cd shortify/backend
-mvn spring-boot:run
-```
-
-### Frontend
-
-```powershell
-cd shortify/frontend
-npm install
-npm run dev
-```
-
-## Default Access
-
-- Admin email: `admin@shortify.com`
-- Admin password: `admin123`
-
-## Notes
-
-- Update database settings in `shortify/backend/src/main/resources/application.properties` if needed.
-- The backend serves the short-link redirect endpoint.
+## Platform Redirection
+The backend handles the redirection from `http://localhost:8080/{shortCode}` to the original long URL.
+Make sure the backend is running for links to work!
